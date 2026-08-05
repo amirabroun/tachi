@@ -1,8 +1,7 @@
 # Tachi
 
-**Tachi** is a simple Command-Line Interface (CLI) tool for managing projects.  
-It allows you to add projects, list them, and manage configuration settings.  
-The project is designed in a modular way for easy maintenance and scalability.
+**Tachi** is a simple Command-Line Interface (CLI) tool for launching projects.  
+It opens your projects in VS Code and runs their auto-detected commands.
 
 ## Installation
 
@@ -36,12 +35,28 @@ After installation, you can run Tachi from anywhere using:
 tachi
 ```
 
-Some example commands:
+### Open projects by name
+
+Pass one or more project names to open them and run their commands:
 
 ```bash
-tachi add-project
-tachi list-projects
-tachi config
+tachi my-project
+tachi project-a project-b project-c
+```
+
+### Open projects interactively
+
+Run `tachi` with no arguments to see the list of projects and select multiple to open:
+
+```bash
+tachi
+```
+
+### Other commands
+
+```bash
+tachi add <name> <path>   # Register a new project
+tachi list                # View all saved projects
 ```
 
 ## Requirements
