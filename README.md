@@ -1,7 +1,11 @@
 # Tachi
 
 **Tachi** is a simple Command-Line Interface (CLI) tool for launching projects.  
-It opens your projects in VS Code and runs their auto-detected commands.
+It opens your projects in VS Code and runs their auto-detected commands.  
+The most-used projects are automatically sorted to the top of the list.  
+All the logic lives in a single `cli.py` file for easy maintenance.
+
+
 
 ## Installation
 

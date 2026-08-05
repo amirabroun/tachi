@@ -1,4 +1,5 @@
 tachi.json
+tachi_usage.json
 tachi-test.txt
 data/*.json
 .venv
