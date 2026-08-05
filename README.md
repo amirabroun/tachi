@@ -50,11 +50,12 @@ tachi project-a project-b project-c
 
 ### Open projects interactively
 
-Run `tachi` with no arguments to see the list of projects and select multiple to open:
+Run `tachi` with no arguments to see the list of projects. Navigate with ↑/↓ and press Enter on a project to open it:
 
 ```bash
 tachi
 ```
+
 
 ### Other commands
 

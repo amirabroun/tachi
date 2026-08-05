@@ -3,7 +3,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from InquirerPy import inquirer
+from InquirerPy.base.complex import FakeDocument
+from InquirerPy.prompts.checkbox import CheckboxPrompt
+from prompt_toolkit.validation import ValidationError
 from rich.console import Console
 from rich.table import Table
 
@@ -159,6 +161,29 @@ def list_projects():
     console.print(table)
 
 
+class CheckboxOpenOnEnter(CheckboxPrompt):
+    """Checkbox that opens the highlighted item on Enter when nothing is selected.
+
+    With space you can select multiple projects; pressing Enter opens them all.
+    If nothing is selected, pressing Enter opens the currently highlighted project.
+    """
+
+    def _handle_enter(self, event):
+        try:
+            fake_document = FakeDocument(self.result_value)
+            self._validator.validate(fake_document)
+        except ValidationError as e:
+            self._set_error(str(e))
+        else:
+            self.status["answered"] = True
+            if not self.selected_choices:
+                self.status["result"] = [self.content_control.selection["name"]]
+                event.app.exit(result=[self.content_control.selection["value"]])
+            else:
+                self.status["result"] = self.result_name
+                event.app.exit(result=self.result_value)
+
+
 def select_and_open_projects():
     data = sort_by_usage(config())
     if not data:
@@ -171,10 +196,10 @@ def select_and_open_projects():
             for name, path in data.items()
         ]
 
-        selected = inquirer.checkbox(
+        selected = CheckboxOpenOnEnter(
             message="📂 Select projects to open:",
             choices=choices,
-            instruction="(Use ↑/↓ to move, Space to select, Enter to confirm)",
+            instruction="(Use ↑/↓ to move, Space to select, Enter to open)",
         ).execute()
 
         if selected:
@@ -186,6 +211,7 @@ def select_and_open_projects():
     except KeyboardInterrupt:
         console.print("\n[yellow]↩️ Exiting...[/yellow]")
         return
+
 
 
 # ---------- Entry point ----------
